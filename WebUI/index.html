@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONE MIX HERITAGE V3 — Native Engine UI</title>
+  <style>
+    :root{
+      --bg:#14181c; --panel:#1b2026; --panel2:#232931; --line:#2c333d;
+      --txt:#eef2f6; --muted:#9aa6b4; --amber:#f59e0b; --green:#10b981;
+      --red:#ef4444; --blue:#38bdf8; --purple:#a855f7;
+    }
+    *{box-sizing:border-box;user-select:none;}
+    body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);}
+    header{display:flex;align-items:center;justify-content:space-between;
+      padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);}
+    .brand{font-weight:800;letter-spacing:.06em;color:var(--amber);}
+    .sub{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace;}
+    button{font-family:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);
+      background:var(--panel2);color:var(--txt);padding:6px 10px;font-size:12px;font-weight:700;}
+    button:hover{filter:brightness(1.12);}
+    .btn-amber{background:linear-gradient(180deg,#fbbf24,#d97706);color:#181004;border-color:#92400e;}
+    .grid{display:grid;grid-template-columns:repeat(8,1fr) 14px 120px;gap:8px;padding:14px;}
+    .strip{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+      padding:8px;display:flex;flex-direction:column;gap:8px;align-items:stretch;}
+    .lcd{background:#0d1015;border:1px solid #000;border-radius:5px;padding:4px 6px;text-align:center;}
+    .ch{font-size:10px;color:var(--muted);font-family:ui-monospace,monospace;}
+    .nm{font-size:12px;font-weight:700;}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+    .sw{font-size:10px;padding:5px 0;}
+    .sw.on-solo{background:linear-gradient(180deg,#fbbf24,#d97706);color:#181004;border-color:#92400e;}
+    .sw.on-mute{background:linear-gradient(180deg,#f87171,#dc2626);color:#fff;border-color:#7f1d1d;}
+    .db{font-family:ui-monospace,monospace;font-size:11px;color:var(--green);text-align:center;}
+    .faderwrap{display:flex;gap:8px;justify-content:center;align-items:flex-end;height:220px;}
+    input[type=range][orient=vertical]{writing-mode:vertical-lr;direction:rtl;width:26px;height:100%;accent-color:var(--amber);}
+    .meter{width:10px;height:100%;background:#0d1015;border:1px solid var(--line);
+      border-radius:3px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;}
+    .meter > i{display:block;width:100%;height:0%;
+      background:linear-gradient(to top,#10b981 0%,#10b981 70%,#f59e0b 86%,#ef4444 100%);}
+    .divider{writing-mode:vertical-rl;text-align:center;color:var(--muted);font-size:9px;
+      letter-spacing:.2em;display:flex;align-items:center;justify-content:center;}
+    .master{background:var(--panel2);border:2px solid var(--amber);border-radius:10px;
+      padding:8px;display:flex;flex-direction:column;gap:8px;}
+    .warn{font-size:11px;color:var(--amber);padding:0 14px 10px;font-family:ui-monospace,monospace;}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">ONE MIX HERITAGE V3 — NATIVE ENGINE</div>
+      <div class="sub" id="bridge-status">UI: WebView2 · Backend: JUCE / ASIO / C++ DSP</div>
+    </div>
+    <button class="btn-amber" onclick="OMH.openAudioSettings()">⚙ ASIO / AUDIO SETUP</button>
+  </header>
+
+  <div class="grid" id="grid"></div>
+  <div class="warn" id="warn"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Copy JUCE's shipped frontend helper here as "index.js".
+
+Source (after the first CMake configure fetches JUCE):
+  build/_deps/juce-src/modules/juce_gui_extra/native/javascript/index.js
+
+Or run prepare-webui.bat which copies it for you.
+
+This file (window.__JUCE__ helpers: getNativeFunction, slider/toggle state, etc.)
+is what connects the HTML UI to the native JUCE/ASIO/DSP backend — the same bridge
+used by ONE_MIX_PRO.exe. It ships with JUCE under the ISC/GPL/commercial license;
+it is not reproduced here so you always use the version that matches your JUCE build.
